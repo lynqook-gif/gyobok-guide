@@ -475,8 +475,8 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
 .hwpfill:disabled{opacity:.6;cursor:wait}
 @media print{.hwpfill{display:none}}
 </style>
-<link rel="stylesheet" href="design/dashboard.css?v=20261116-links1">
-<script defer src="design/dashboard.js?v=20261120-notice1"></script>
+<link rel="stylesheet" href="design/minimal-uniform.css?v=20261207">
+<script defer src="design/minimal-uniform.js?v=20261207"></script>
 </head>
 <body>
 
@@ -1309,6 +1309,7 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
     <button type="button" data-bd="clear">모두 지우기</button>
     <input type="file" id="bd-file" accept=".xlsx,.xls" hidden>
   </div>
+  <div id="bd-drop"><p>엑셀 파일(.xlsx, .xls)을 여기에 끌어다 놓으세요.</p></div>
   <div id="bdform"></div>
 </div>
 
@@ -1867,8 +1868,7 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
 
 </main>
 
-<footer class="credit">제작자: 정주고등학교 박지은 &nbsp;/&nbsp; 문의·건의: <b>ican6363@naver.com</b> · <a href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">카카오 오픈채팅 ↗</a></footer>
-<a class="fab" href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener" title="수정사항·건의사항은 카카오톡 오픈채팅으로 보내주세요">💬 수정·건의 보내기</a>
+<footer class="credit">제작자: 정주고등학교 박지은</footer>
 
 <script>
 (function(){
@@ -2507,7 +2507,30 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
       rd.readAsArrayBuffer(file);
     }
     var fileInp = document.getElementById("bd-file");
-    if (fileInp) fileInp.addEventListener("change", function(){ var f = fileInp.files[0]; if (f) withXLSX(function(){ loadXlsx(f); }); });
+    function importXlsx(files){
+      if (!files.length) return;
+      var file = files[0];
+      if (files.length !== 1 || !/\.xlsx?$/i.test(file.name)){
+        alert("엑셀 파일(.xlsx, .xls)을 하나만 선택해 주세요.");
+        return;
+      }
+      withXLSX(function(){ loadXlsx(file); });
+    }
+    fileInp.addEventListener("change", function(){ importXlsx(fileInp.files); });
+    var drop = document.getElementById("bd-drop");
+    drop.addEventListener("dragover", function(e){
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+      drop.classList.add("is-dragging");
+    });
+    drop.addEventListener("dragleave", function(e){
+      if (!drop.contains(e.relatedTarget)) drop.classList.remove("is-dragging");
+    });
+    drop.addEventListener("drop", function(e){
+      e.preventDefault();
+      drop.classList.remove("is-dragging");
+      importXlsx(e.dataTransfer.files);
+    });
 
     /* 붙임 한글 서식(hwpx) 채워서 내려받기
        hwpx는 zip 묶음이고 글자는 Contents/section*.xml 의 <hp:t> 조각 안에 있다. 한 문단의 조각을 이어 붙여

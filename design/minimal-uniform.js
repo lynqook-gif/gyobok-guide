@@ -1,0 +1,99 @@
+
+(() => {
+  const pages = [...document.querySelectorAll('main > .page')];
+  const top = document.querySelector('.topbar-in');
+  const logo = top.querySelector('.homebtn');
+  logo.setAttribute('aria-label', '교복길라잡이 홈');
+  logo.insertAdjacentHTML('beforeend', '<svg class="suite-logo-filter" aria-hidden="true" width="0" height="0"><filter id="uniform-muted-logo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".118 .118 .325 .325 .325"/><feFuncG type="table" tableValues=".227 .227 .510 .510 .510"/><feFuncB type="table" tableValues=".373 .373 .706 .706 .706"/></feComponentTransfer></filter></svg>');
+  logo.insertAdjacentHTML('beforeend', '<img class="suite-logo" src="design/brand-logo.webp" width="85" height="40" alt="교행e">');
+  const sections = [
+    ['home', '홈'],
+    ['docs', '한 번에 끝내기', '공문 예시와 붙임 서식', 'law'],
+    ['flow', '추진 절차', '담당별 흐름과 단계별 안내', 'portal'],
+    ['basedata', '기초자료 입력', '공문과 서식에 쓸 학교 정보', 'budget'],
+    ['figures', '확인할 숫자', '상한 가격과 공고·납품 기한', 'budget'],
+    ['g2b', '나라장터 입찰', '사전공개부터 계약까지', 'law'],
+    ['suui', '수의계약', '추정가격 계산과 계약 절차', 'law'],
+    ['forms', '서식 내려받기', '교복 구매 안내 서식 모음', 'inventory'],
+    ['pitfalls', '자주 하는 실수', '꼭 확인할 실수 사례', 'meal-check']
+  ];
+  const shortcuts = [
+    ['전북교행길라잡이', '행정 계산기·도구 모음', 'https://jeonbuk-gyohaeng.pages.dev/', 'portal'],
+    ['본예산 길라잡이', '본예산 편성 일정·공문', 'https://lynqook-gif.github.io/budget-guide/', 'budget'],
+    ['식단표 편집기', '식단표 작성·인쇄', 'https://lynqook-gif.github.io/food/', 'food'],
+    ['법인회계Master', '법인 예산·결산·이사회', 'https://law.lynqook.workers.dev/', 'law'],
+    ['급식핵', '급식 체크', 'https://lynqook-gif.github.io/meal-check/', 'meal-check'],
+    ['재물콕', '휴대폰으로 재물조사', 'https://jaemul.lynqook.workers.dev/', 'inventory']
+  ];
+  const cardContent = (title, desc, icon, arrow) =>
+    '<img src="design/shortcuts/' + icon + '.svg" width="40" height="40" alt="">' +
+    '<span class="suite-card-copy"><strong>' + title + '</strong><small>' + desc + '</small></span>' +
+    '<span class="suite-arrow" aria-hidden="true">' + arrow + '</span>';
+
+  top.insertAdjacentHTML('beforeend',
+    '<button type="button" class="suite-menu-toggle" aria-label="메뉴" aria-controls="suite-nav" aria-expanded="false">' +
+    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>' +
+    '<nav id="suite-nav" class="suite-nav" aria-label="주 메뉴">' +
+    sections.map(([id, title]) => '<button type="button" data-go="' + id + '">' + title + '</button>').join('') +
+    '</nav><a class="suite-contact" href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">문의·건의 ↗</a>');
+
+  const home = document.querySelector('.homepage');
+  home.innerHTML =
+    '<header class="suite-hero"><h1>교행e의 교복길라잡이</h1><p>교복 학교주관구매 절차와 공문·서식을 한곳에서 확인하세요.</p></header>' +
+    '<section aria-label="업무 메뉴" class="suite-grid">' +
+    sections.slice(1).map(([id, title, desc, icon]) => '<button type="button" class="suite-card" data-go="' + id + '">' + cardContent(title, desc, icon, '→') + '</button>').join('') +
+    '</section><section class="suite-updates"><div class="suite-section-head"><h2>업데이트 소식</h2><button type="button" class="suite-history">전체 내역 보기 ↗</button></div>' +
+    '<div class="suite-note"><time datetime="2026-12-07">2026. 12. 7.</time><div><strong>사이트를 새 모습으로 바꿨어요</strong><p>예전 화면이 보이면 Ctrl+F5</p></div></div></section>' +
+    '<section class="suite-sites"><h2>교행e 사이트 바로가기</h2><div class="suite-grid">' +
+    shortcuts.map(([title, desc, href, icon]) => '<a class="suite-card" href="' + href + '" target="_blank" rel="noopener">' + cardContent(title, desc, icon, '↗') + '</a>').join('') +
+    '</div></section>';
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'suite-release';
+  dialog.setAttribute('aria-labelledby', 'suite-release-title');
+  dialog.innerHTML = '<header><h2 id="suite-release-title">업데이트 소식</h2><form method="dialog"><button type="submit" aria-label="닫기">×</button></form></header>' +
+    '<div class="suite-release-body"><time datetime="2026-12-07">2026. 12. 7.</time><h3>사이트를 새 모습으로 바꿨어요</h3><p>예전 화면이 보이면 Ctrl+F5</p>' +
+    '<time datetime="2026-11-16">2026. 11. 16.</time><h3>사이트 바로가기에 급식췍·재물콕 추가</h3><p>급식 체크와 휴대폰 재물조사 도구를 바로 열 수 있어요.</p>' +
+    '<time datetime="2026-10-26">2026. 10. 26.</time><h3>입찰공고 붙임 한 파일로</h3><ul><li>입찰공고 붙임을 한글 파일 하나로 합침: 공고문 + 붙임 1~3 + 제안서 관련 서식 1~13(매뉴얼 [7] 전체, 33쪽)</li><li>공고문 옆 [채워서 받기] 한 번이면 붙임까지 학교명·일정·금액 등이 모두 채워짐</li><li>서식마다 맨 위에 매뉴얼과 같은 제목 줄([ 7-1 ] [붙임 1] … / [ 7-6 ] [서식 1] …)을 다시 넣음</li></ul><time datetime="2026-10-25">2026. 10. 25.</time><h3>디자인 일괄 수정</h3><ul><li>교행e 도구 5개(전북교행길라잡이·법인회계Master·본예산 길라잡이·식단표 편집기·교복길라잡이) 화면을 같은 모양으로 정리했어요.</li><li>글씨를 더 크고 또렷하게, 메뉴와 선택한 칸을 알아보기 쉽게 바꿨어요.</li><li>문의·건의는 카카오 오픈채팅으로 받아요.</li><li>기능과 입력해 둔 자료는 그대로예요.</li></ul><time datetime="2026-10-24">2026. 10. 24.</time><h3>교무·행정 버튼 고침</h3><ul><li>세부 흐름도에서 교무·행정을 누르면 업체 칸만 밝게 남던 문제를 고쳤어요. 이제 고른 담당 칸만 밝게 보여요.</li></ul><time datetime="2026-10-21">2026. 10. 21.</time><h3>붙임 서식 [채워서 받기] 34종 · 입찰 공고번호</h3><ul><li>척척따라하기 붙임 서식 34종을 기초자료(학교명·학년도·일정·금액·위원 등)로 채워 한글 파일로 받을 수 있어요. (사이트에서만)</li><li>기초자료에 &#39;입찰 공고번호&#39; 칸을 추가했어요. 입찰 공고문·참가 신청서의 &#39;공고 제○○호&#39;에 들어가요.</li><li>입찰공고 공문과 나라장터 Step 2에 7번 서식 20종(공고문·업체 제출 서식)을 붙임 파일로 바로 넣었어요.</li></ul><time datetime="2026-10-20">2026. 10. 20.</time><h3>매뉴얼(2026. 9.) 기준 점검</h3><ul><li>[척따] 붙임 파일을 새 매뉴얼 서식으로 교체</li><li>수의계약 안내 화면 추가</li><li>입찰공고 예시 견본품 기간(1개월 이상) 반영, 유찰 수의계약 근거(시행령 제26조) 수정</li></ul><time datetime="2026-10-12">2026. 10. 12.</time><h3>디자인 수정</h3><ul><li>업무 메뉴와 본문 정렬을 통일했습니다.</li><li>본문과 입력 영역의 글자 크기·대비를 높였습니다.</li><li>문의 안내를 한 곳으로 통합했습니다.</li></ul>' +
+    '</div>';
+  const originalNews = document.querySelector('.news');
+  if (originalNews) dialog.querySelector('.suite-release-body').append(originalNews.cloneNode(true));
+  document.body.append(dialog);
+  home.querySelector('.suite-history').addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  const menu = document.getElementById('suite-nav');
+  const toggle = top.querySelector('.suite-menu-toggle');
+  const roles = top.querySelector('.roleswitch');
+  document.querySelector('main').prepend(roles);
+  const setMenu = open => toggle.setAttribute('aria-expanded', String(open));
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') toggle.focus();
+    setMenu(false);
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  const sync = () => {
+    const id = pages.find(page => !page.hidden)?.dataset.page;
+    const current = sections.some(([key]) => key === id) ? id : 'flow';
+    menu.querySelectorAll('button').forEach(button => {
+      if (button.dataset.go === current) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    roles.hidden = id === 'home';
+  };
+  const observer = new MutationObserver(sync);
+  pages.forEach(page => observer.observe(page, {attributes: true, attributeFilter: ['hidden']}));
+  sync();
+})();
+
