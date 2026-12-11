@@ -22,7 +22,7 @@
     ['본예산 길라잡이', '본예산 편성 일정·공문', 'https://lynqook-gif.github.io/budget-guide/', 'budget'],
     ['식단표 편집기', '식단표 작성·인쇄', 'https://lynqook-gif.github.io/food/', 'food'],
     ['법인회계Master', '법인 예산·결산·이사회', 'https://law.lynqook.workers.dev/', 'law'],
-    ['급식핵', '급식 체크', 'https://lynqook-gif.github.io/meal-check/', 'meal-check'],
+    ['급식췍', '급식 체크', 'https://lynqook-gif.github.io/meal-check/', 'meal-check'],
     ['재물콕', '휴대폰으로 재물조사', 'https://jaemul.lynqook.workers.dev/', 'inventory']
   ];
   const taskIcon = path =>
