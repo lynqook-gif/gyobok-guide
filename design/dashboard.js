@@ -30,7 +30,7 @@ const bottom=rail.querySelector('.desk-bottom');bottom.innerHTML='<a class="desk
 document.querySelectorAll('a[href*="open.kakao.com"]').forEach(a=>{if(a.closest('.desk-rail')||a.classList.contains('fab'))return;a.classList.add('desk-contact-link');const img=document.createElement('img');img.src='design/assistant-face.png';img.alt='';img.width=30;img.height=30;a.prepend(img)});
 
 // One persistent support entry; keep author attribution without repeated calls to action.
-document.querySelectorAll('footer.credit,footer#foot>.wrap').forEach(el=>{el.classList.add('desk-credit');el.innerHTML='<div>제작자: <b>정주고등학교 박지은</b></div><div>문의: <a href="mailto:ican6363@naver.com">ican6363@naver.com</a></div><div><a href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">카카오 오픈채팅 문의 ↗</a></div>'});
+document.querySelectorAll('footer.credit,footer#foot>.wrap').forEach(el=>{el.classList.add('desk-credit');el.innerHTML='<div>제작자: <b>교행e</b></div><div><a href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">카카오 오픈채팅 문의 ↗</a></div>'});
 document.querySelectorAll('a[href*="open.kakao.com"]').forEach(a=>{if(a.closest('.desk-support,.desk-credit'))return;const card=a.closest('.chatcta,.askbox,.ls-cta');if(card){card.remove();return;}a.remove();});
 document.querySelectorAll('.desk-contact-link img').forEach(img=>img.remove());
 document.querySelectorAll('.chatcta,.askbox,.ls-cta').forEach(el=>el.remove());document.querySelectorAll('.bottom').forEach(el=>{if(!el.children.length)el.remove()});
@@ -167,7 +167,7 @@ if(c.site==='jeonbuk-gyohaeng'){document.querySelectorAll('.quick2').forEach(box
  if(site==='portal'){const search=document.querySelector('.hero2 .hsearch');if(search&&approvedBanner)approvedBanner.append(search)}
  if(site==='looks'){const roles=document.querySelector('.roleswitch');if(roles)bar.append(roles)}
  // Source footer content is not a business function. Keep author, use only Kakao for contact.
- document.querySelectorAll('footer.credit,footer#foot>.wrap,footer .desk-credit,.desk-credit').forEach(el=>{el.classList.add('brand-credit');el.replaceChildren(document.createTextNode('제작자: 정주고등학교 박지은'))});
+ document.querySelectorAll('footer.credit,footer#foot>.wrap,footer .desk-credit,.desk-credit').forEach(el=>{el.classList.add('brand-credit');el.replaceChildren(document.createTextNode('제작자: 교행e'))});
  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{const p=a.closest('p,div');if(p&&p.textContent.trim().length<85&&!p.querySelector('input,button')){p.textContent='';p.hidden=true}else a.remove()});
 })();
 
