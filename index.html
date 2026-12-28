@@ -1871,7 +1871,7 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
 
 </main>
 
-<footer class="credit">제작자: 정주고등학교 박지은</footer>
+<footer class="credit">제작자: 교행e</footer>
 
 <script>
 (function(){
@@ -2540,7 +2540,7 @@ footer p{margin:0 0 7px} footer b{color:var(--ink-2); font-weight:600}
        빈 칸 표시(○○학교, 000벌, 2026.00.00. 등)를 찾고 기초자료 값으로 바꾼다. 표·글자 모양은 그대로 둔다.
        값이 비어 있으면 그 칸은 서식 글자를 남긴다. 서식 파일을 fetch로 읽으므로 사이트에서만 동작한다. */
     var ZIP_URL = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
-    function base(){ return F("school").replace(/\s+/g, "").replace(/학교$/, ""); }   // 정주고등학교 → 정주고등
+    function base(){ return F("school").replace(/\s+/g, "").replace(/학교$/, ""); }   // ○○고등학교 → ○○고등
     function nmem(){ return mem().length; }
     function bidNo(m, p){ var n = F("bidNo").replace(/^\s*제\s*|\s*호\s*$/g, ""); return n ? p + n : ""; } // '제2026-15호'처럼 넣어도 번호만
     function period(){ var a = at("bidStart", "bidStartTime"), b = at("bidEnd", "bidEndTime"); return a && b ? a + " ∼ " + b : ""; }
